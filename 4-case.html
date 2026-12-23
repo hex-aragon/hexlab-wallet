@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>케이스를 네 번 다시 그렸습니다</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="사진으로 치수를 재고, 디자인을 갈아엎고, 좌우가 뒤집힌 파일을 발견하기까지."><meta property="og:type" content="article"><meta property="og:title" content="케이스를 네 번 다시 그렸습니다"><meta property="og:description" content="사진으로 치수를 재고, 디자인을 갈아엎고, 좌우가 뒤집힌 파일을 발견하기까지."><meta property="og:image" content="https://hex-aragon.github.io/hexlab-wallet/img/case-4.jpg"><meta property="og:url" content="https://hex-aragon.github.io/hexlab-wallet/4-case.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><nav class="top" aria-label="블로그"><a href="./">헥스랩 월렛 개발기</a><a href="how-it-works.html">작동 원리</a><a href="build-guide.html">조립 안내</a><a href="https://hex-aragon.github.io/air-band/">Air Band</a></nav>
+<header class="head"><h1>케이스를 네 번 다시 그렸습니다</h1><p>사진으로 치수를 재고, 디자인을 갈아엎고, 좌우가 뒤집힌 파일을 발견하기까지.</p><small>헥스랩 월렛 개발기 4편 · 2026년 12월 23일</small></header>
+<article><p>목표는 작은 보드, 화면, 부저, 배터리를 한 몸에 넣고 누가 봐도 지갑처럼 보이게 하는 것입니다. 버튼 네 개와 RESET 위치는 보드에 정해져 있습니다.</p>
+<h2>첫 번째: 보드 뒷면만 상상했습니다</h2>
+<figure class="wide"><img src="img/case-1.jpg" alt="짙은 회색 케이스와 연두색 OK 버튼" loading="lazy"><figcaption>첫 모델. 큰 버튼이 보드의 작은 버튼을 대신 눌러 줍니다.</figcaption></figure>
+<div class="oops"><b>출력했으면 버렸을 모델</b><p>선이 보드 뒤쪽으로 꽂힌다고 생각하고 그렸습니다. 분해 사진을 보니 핀은 <b>버튼과 같은 앞면</b>으로 솟아 있었습니다. 선을 꽂으면 버튼보다 훨씬 높아집니다.</p></div>
+<h2>두 번째: 사진에서 치수 재기</h2><p>사진에 자가 없어서 사진 속 핀 간격(2.54 mm)을 자로 삼았습니다. 비스듬한 사진을 펴고 재니 보드는 21.0 × 80.3 mm, 화면은 27.4 × 28 mm였습니다. 오차는 약 0.5 mm로 봅니다. 높이는 위에서 찍은 사진으로 알 수 없어 아직 어림값입니다.</p>
+<p>두께를 정하는 것은 배터리가 아니라 <b>점퍼선 머리</b>였습니다. 그래서 선을 꽂는 28 mm 버전과, 핀을 잘라 납땜하는 얇은 버전 두 가지로 나눴습니다.</p>
+<figure class="wide"><img src="img/case-2.jpg" alt="글자 버튼이 있는 짙은 회색 케이스 두 버전" loading="lazy"><figcaption>두 번째 모델, 58 × 92 mm. 치수는 맞췄지만 반응은 냉정했습니다.</figcaption></figure>
+<blockquote>“케이스 디자인이 너무 후져. 애플 아이폰 느낌으로, 미니멀리즘에 심플로”</blockquote>
+<h2>세 번째: 글자를 다 뺐습니다</h2><p>앞면에는 검은 유리판과 둥근 버튼만 남겼습니다. BACK, NEXT, PREV, OK는 ✕, ›, ‹, ✓가 됐고, RESET은 유리판 구석의 작은 구멍으로 숨겼습니다.</p>
+<figure class="wide"><img src="img/case-3.jpg" alt="검은 유리판과 둥근 버튼의 밝은 회색 케이스" loading="lazy"><figcaption>세 번째 모델, 62 × 94 mm. 보기 좋아졌지만 더 커졌습니다.</figcaption></figure>
+<h2>좌우가 뒤집혀 저장되고 있었습니다</h2><p>출력 파일을 점검하다가 모든 모델이 거울에 비친 모양으로 저장된다는 것을 알았습니다. 화면 속 미리보기는 멀쩡해서 눈치채지 못했습니다.</p>
+<figure><div class="pair"><div style="overflow:hidden;aspect-ratio:1/1.35;border-radius:8px;background:url(img/case-2.jpg) 3% 9%/480%"></div><div style="overflow:hidden;aspect-ratio:1/1.35;border-radius:8px;transform:scaleX(-1);background:url(img/case-2.jpg) 3% 9%/480%"></div></div><figcaption>왼쪽이 설계, 오른쪽이 저장된 모양을 다시 나타낸 그림입니다. 이대로 뽑았다면 버튼이 보드의 버튼과 하나도 안 맞았습니다.</figcaption></figure>
+<div class="oops"><b>원인</b><p>설계 좌표가 이미 좌우가 뒤집힌 방식인데, 저장할 때 뒤집기를 두 번 해서 원래대로 돌아가 버렸습니다. 한 번만 뒤집게 고치고, 이제는 <b>저장된 파일을 다시 열어</b> RESET이 오른쪽에 있는지 봅니다.</p><p>같은 점검에서 뒤판 벽에 뚫린 엉뚱한 구멍도 찾았습니다. 코드에서 같은 변수 이름을 두 곳에 쓴 탓이었습니다.</p></div>
+<blockquote>“지갑 케이스에 비해 누코드랑 모듈들은 작은데 좀 더 작게 만들어줘”</blockquote>
+<h2>네 번째: 49 × 91.5 mm</h2><p>빈 곳이 왜 생기는지 다시 봤습니다. 배터리를 보드 왼쪽의 버튼 뒤로 옮기고, 버튼을 두 줄로 놓고, 나사를 네 개에서 두 개로 줄였습니다. 폭이 62 mm에서 49 mm가 됐습니다. 길이는 보드가 80 mm라 더 줄이기 어렵습니다.</p>
+<figure class="wide"><img src="img/case-4.jpg" alt="작아진 케이스 두 버전의 앞모습과 분해 모습" loading="lazy"><figcaption>지금 모델. 위는 납땜 버전 16.4 mm, 아래는 점퍼선 버전 28 mm입니다.</figcaption></figure>
+<figure class="wide"><img src="img/inside.jpg" alt="버튼 막대와 부품 배치를 보여 주는 단면 그림" loading="lazy"><figcaption>뒤에서 들여다본 안쪽. 긴 막대가 왼쪽 버튼의 힘을 오른쪽 보드까지 전합니다.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>모델</th><th>앞면</th><th>얇은 버전</th><th>바뀐 점</th></tr></thead><tbody><tr><td>두 번째</td><td>58 × 92 mm</td><td>16.6 mm</td><td>사진으로 잰 치수</td></tr><tr><td>세 번째</td><td>62 × 94 mm</td><td>16.6 mm</td><td>검은 유리판, 둥근 버튼</td></tr><tr><td><b>네 번째</b></td><td><b>49 × 91.5 mm</b></td><td><b>16.4 mm</b></td><td>배터리를 버튼 뒤로</td></tr></tbody></table></div>
+<h2>아직 출력하지 않았습니다</h2><p>컴퓨터에서는 부품이 겹치는 곳이 없습니다. 하지만 ‹와 ✕는 계산상 스위치의 3.7배 힘이 들어 뻑뻑할 수 있습니다. 전체를 뽑기 전에 앞면 5 mm만 먼저 뽑아 구멍을 맞춰 볼 생각입니다. 결과가 나오면 이어서 쓰겠습니다.</p><nav class="next" aria-label="다른 글"><a href="3-wiring.html">← 선은 다 맞는데 화면이 안 나옵니다</a><a href="5-stick.html">드럼스틱 하나에 전부 넣기 →</a></nav></article>
+<footer>헥스랩 월렛은 <b>테스트넷 전용 실험</b>입니다. 복구 문구와 보안 칩이 없으니 실제 자산을 넣지 마세요. 기획과 조립은 hex-aragon, 코드와 3D 모델은 AI 도구 Claude Code와 함께 만들었습니다. <a href="./">글 목록</a></footer></body></html>

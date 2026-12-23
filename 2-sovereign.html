@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>번들러 없이, 보드가 직접 묶습니다</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="공개 번들러에 기대지 않으려고 보드에게 그 일을 시켰습니다. 그리고 아발란체에서 막혔습니다."><meta property="og:type" content="article"><meta property="og:title" content="번들러 없이, 보드가 직접 묶습니다"><meta property="og:description" content="공개 번들러에 기대지 않으려고 보드에게 그 일을 시켰습니다. 그리고 아발란체에서 막혔습니다."><meta property="og:image" content="https://hex-aragon.github.io/hexlab-wallet/img/app-1.jpg"><meta property="og:url" content="https://hex-aragon.github.io/hexlab-wallet/2-sovereign.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><nav class="top" aria-label="블로그"><a href="./">헥스랩 월렛 개발기</a><a href="how-it-works.html">작동 원리</a><a href="build-guide.html">조립 안내</a><a href="https://hex-aragon.github.io/air-band/">Air Band</a></nav>
+<header class="head"><h1>번들러 없이, 보드가 직접 묶습니다</h1><p>공개 번들러에 기대지 않으려고 보드에게 그 일을 시켰습니다. 그리고 아발란체에서 막혔습니다.</p><small>헥스랩 월렛 개발기 2편 · 2026년 12월 23일</small></header>
+<article><p>스마트 계정 표준인 ERC-4337은 거래 대신 “작업”을 보냅니다. 보통은 번들러라는 서버가 여러 사람의 작업을 묶어 가스비를 내고 체인에 올립니다. 첫 버전은 공개 번들러를 썼습니다.</p>
+<blockquote>“공개 번들러에 의존하면 안 돼. 소버린 의도로 만든 거야”</blockquote>
+<p>그 서버가 멈추거나 요청을 거절하면 내 돈을 보낼 수 없습니다. 하드월렛을 만든 이유와 어긋납니다. 다음 질문이 방향을 바꿨습니다.</p>
+<blockquote>“보드가 번들러 역할을 할 수 있니? 비판적으로 생각해줘”</blockquote>
+<h2>됩니다. 단, 내 작업 한 건만</h2>
+<p>묶는 계약(EntryPoint)의 <code>handleOps</code>는 누구나 부를 수 있습니다. 그래서 보드가 작업에 서명하고, 그 작업을 담은 바깥 거래까지 만들어 한 번 더 서명합니다. 휴대폰은 완성된 거래를 그대로 전달만 합니다.</p>
+<div class="scroll"><table><thead><tr><th></th><th>보드가 직접 묶기</th><th>노트북에 번들러 두기</th></tr></thead><tbody>
+<tr><td>노트북</td><td>꺼져 있어도 됨</td><td>항상 켜져 있어야 함</td></tr><tr><td>가스비 내는 키</td><td>보드 안에만</td><td>노트북에 하나 더</td></tr><tr><td>오프라인 서명</td><td>완성된 거래라 어느 기기로든 전송</td><td>보낼 때 번들러 필요</td></tr><tr><td>가스값이 올랐을 때</td><td>다시 서명해야 함</td><td>올려서 다시 보낼 수 있음</td></tr><tr><td>남의 가스비 내주기</td><td>못 함</td><td>할 수 있음</td></tr></tbody></table></div>
+<h2>비판적으로 보면</h2>
+<ul><li>단순 송금만 하면 일반 송금이 더 싸고 간단합니다. 4337은 에이전트별 한도 같은 규칙을 넣을 때 값어치가 생깁니다.</li><li>번들러는 없앴지만 <b>노드는 여전히 필요합니다.</b> 기본값은 공개 노드이고, 완전히 독립하려면 내 노드 주소를 넣어야 합니다.</li></ul>
+<h2>아발란체에서 막혔습니다</h2>
+<p>EIP-7702를 쓰면 지금 주소 그대로 스마트 계정이 됩니다. 이더리움 세폴리아와 L2 테스트넷 등 여섯 곳에서는 복제 시험을 통과했습니다. 그런데 아발란체 Fuji에 같은 거래를 보내니 이런 답이 왔습니다.</p>
+<p><code>transaction type not supported</code></p>
+<p>아발란체에는 7702가 아직 켜져 있지 않습니다(2026년 12월 23일 Fuji와 메인넷 노드에서 확인).</p>
+<h3>왜 안 켰을까</h3><p>아발란체는 블록을 먼저 받아 두고 실행은 나중에 합니다(<a href="https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/194-continuous-execution/README.md">ACP-194</a>). 받을 때는 수수료 낼 돈이 있는지만 가볍게 봅니다. 이 방식은 “잔액은 본인이 보낸 거래로만 줄어든다”는 규칙에 기댑니다.</p>
+<p>7702로 계정에 코드가 붙으면 남이 보낸 거래로도 잔액이 줄 수 있습니다. 이미 받아 둔 거래가 수수료를 못 내게 되고, 공짜로 자리를 채우는 공격이 가능해집니다. 그래서 수수료를 따로 묶어 두는 <a href="https://github.com/avalanche-foundation/ACPs/blob/main/ACPs/209-eip7702-style-account-abstraction/README.md">ACP-209</a>가 제안됐지만, 아직 제안 단계이고 날짜는 없습니다.</p>
+<h3>그래서 돌아갔습니다</h3><p>다행히 4337용 계약은 올라가 있었습니다. 그래서 아발란체에서만 4337 계정을 따로 만들고, 보드가 그 계정으로 금액을 옮긴 다음 송금하게 했습니다. 사람은 한 번만 승인합니다.</p>
+<p>새 계정의 주소도 <b>보드가 직접 계산</b>합니다. 휴대폰이 알려 주는 주소를 믿으면, 해킹된 휴대폰이 엉뚱한 주소를 줄 수 있기 때문입니다.</p>
+<figure class="tall"><img src="img/app-1.jpg" alt="세폴리아부터 아발란체 Fuji까지 네트워크 목록이 있는 앱 화면" loading="lazy"><figcaption>테스트넷 일곱 곳을 보여 주는 앱. 시험용 가짜 보드와 가짜 잔액으로 찍은 화면입니다.</figcaption></figure>
+<h2>확인한 것과 못 한 것</h2>
+<p>테스트넷 일곱 곳을 노트북에 복제하고, 보드와 같은 서명 코드로 송금, 연속 오프라인 서명, 실패 감지, 재사용 거절을 통과했습니다. <b>공개 테스트넷에서 실제로 송금한 기록은 아직 없습니다.</b> 사람이 보드 앞에서 OK를 눌러야 하는 시험이라 다음 편의 몫입니다.</p>
+<p>그림으로 더 깊이 보려면 <a href="how-it-works.html">작동 원리</a>를 읽어 주세요. 체인을 바꿔 가며 서명이 어떻게 달라지는지 눌러 볼 수 있습니다.</p><nav class="next" aria-label="다른 글"><a href="1-hard-wallet.html">← 곰 얼굴 장난감을 하드월렛으로 바꾸기</a><a href="3-wiring.html">선은 다 맞는데 화면이 안 나옵니다 →</a></nav></article>
+<footer>헥스랩 월렛은 <b>테스트넷 전용 실험</b>입니다. 복구 문구와 보안 칩이 없으니 실제 자산을 넣지 마세요. 기획과 조립은 hex-aragon, 코드와 3D 모델은 AI 도구 Claude Code와 함께 만들었습니다. <a href="./">글 목록</a></footer></body></html>

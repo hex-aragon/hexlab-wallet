@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>선은 다 맞는데 화면이 안 나옵니다</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="선 여섯 개를 다시 꽂고, 까만 화면 앞에서 원인을 두 번 잘못 짚은 기록입니다."><meta property="og:type" content="article"><meta property="og:title" content="선은 다 맞는데 화면이 안 나옵니다"><meta property="og:description" content="선 여섯 개를 다시 꽂고, 까만 화면 앞에서 원인을 두 번 잘못 짚은 기록입니다."><meta property="og:image" content="https://hex-aragon.github.io/hexlab-wallet/img/wired.jpg"><meta property="og:url" content="https://hex-aragon.github.io/hexlab-wallet/3-wiring.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><nav class="top" aria-label="블로그"><a href="./">헥스랩 월렛 개발기</a><a href="how-it-works.html">작동 원리</a><a href="build-guide.html">조립 안내</a><a href="https://hex-aragon.github.io/air-band/">Air Band</a></nav>
+<header class="head"><h1>선은 다 맞는데 화면이 안 나옵니다</h1><p>선 여섯 개를 다시 꽂고, 까만 화면 앞에서 원인을 두 번 잘못 짚은 기록입니다.</p><small>헥스랩 월렛 개발기 3편 · 2026년 12월 23일</small></header>
+<article><p>케이스를 새로 설계하려고 화면, 부저, 배터리를 보드에서 모두 뺐습니다. 이제 다시 꽂아야 합니다. 선은 여섯 개입니다.</p>
+<figure class="wide"><img src="img/parts.jpg" alt="분리한 보드와 부저, 화면, 배터리" loading="lazy"><figcaption>모두 분리한 상태. 왼쪽부터 NU40 보드, 부저, 화면 뒷면, 배터리입니다.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>부품</th><th>보드 핀</th><th>선 색</th></tr></thead><tbody><tr><td>화면 VCC</td><td>왼쪽 1번 3V3</td><td>빨강</td></tr><tr><td>화면 GND</td><td>왼쪽 3번 GND</td><td>갈색</td></tr><tr><td>화면 SDA</td><td>오른쪽 1번 P0.28</td><td>주황</td></tr><tr><td>화면 SCL</td><td>오른쪽 4번 P0.03</td><td>노랑</td></tr><tr><td>부저 S</td><td>오른쪽 2번 P0.04</td><td>초록</td></tr><tr><td>부저 −</td><td>오른쪽 3번 GND</td><td>파랑</td></tr></tbody></table></div>
+<p style="margin-top:18px">USB가 아래로 오게 놓고 위에서부터 셉니다. 선을 하나씩 눌러 볼 수 있는 그림은 <a href="build-guide.html">조립 안내</a>에 있습니다.</p>
+<h2>보드가 대답하지 않습니다</h2><p>USB를 꽂았더니 블루투스 신호는 나오는데, USB로 상태를 물으면 답이 없었습니다. 화면도 까맸습니다. 첫 판단은 “화면 배선이 틀렸다”였습니다.</p>
+<blockquote>“선 잘 꽂았는데??”</blockquote>
+<figure class=""><img src="img/wired.jpg" alt="보드에 화면과 부저가 여섯 가닥 선으로 연결된 모습" loading="lazy"><figcaption>실제로 꽂은 사진. 확대해서 하나씩 짚어 보니 여섯 개 모두 제자리였습니다.</figcaption></figure>
+<div class="oops"><b>첫 번째 오판</b><p>배선은 처음부터 맞았습니다. 전원이 켜진 채 선을 꽂다가 화면 통신이 걸려 보드가 멈췄을 가능성이 크지만, 확정하지는 못했습니다.</p></div>
+<h2>소리는 나는데 화면이 까맣습니다</h2><p>RESET 버튼을 한 번 누르자 삑 소리가 나고 보드가 답하기 시작했습니다. 프로그램도 “화면 이상 없음”이라고 했습니다. 그래서 다 됐다고 말했습니다.</p>
+<blockquote>“화면 안 보여”</blockquote>
+<div class="oops"><b>두 번째 오판</b><p>화면 라이브러리(Adafruit SSD1306)의 시작 함수는 <b>화면이 대답하지 않아도 성공을 돌려줍니다.</b> “찾았다”는 말을 확인 없이 믿은 것이 잘못이었습니다.</p></div>
+<h2>결국 USB를 뺐다가 다시 꽂았습니다</h2><p>그러자 화면이 나왔습니다. 허무하지만 이 한 번이 답이었습니다. 다만 다음에도 추측하지 않으려고 펌웨어를 고쳤습니다.</p>
+<ul><li>화면에 직접 말을 걸어 <b>실제 대답</b>이 오는지 확인합니다.</li><li>대답이 없으면 멈추지 않고 기다리며, SDA와 SCL이 서로 바뀌었는지도 알려 줍니다.</li><li>쓰는 도중 빠졌다가 돌아오면 화면을 다시 켭니다.</li><li>송금 승인 중에 화면이 끊기면 <b>서명을 거절</b>합니다. 안 보이는 것을 승인하게 둘 수는 없으니까요.</li></ul>
+<h2>켜고 보니 옛 이름</h2><p>이름을 “헥스랩 월렛”으로 바꾸기로 했는데 화면에는 “누코드 월렛”이 떴습니다. 소스만 고치고 보드에는 올리지 않았던 것입니다. 새 펌웨어를 올렸고, 지갑 주소는 그대로 유지됐습니다.</p>
+<p>블루투스 이름은 일부러 아직 옛 이름입니다. 웹이 그 이름으로 보드를 찾기 때문에, 한쪽만 바꾸면 서로 못 찾습니다. 둘을 같은 날 바꿀 예정입니다.</p><nav class="next" aria-label="다른 글"><a href="2-sovereign.html">← 번들러 없이, 보드가 직접 묶습니다</a><a href="4-case.html">케이스를 네 번 다시 그렸습니다 →</a></nav></article>
+<footer>헥스랩 월렛은 <b>테스트넷 전용 실험</b>입니다. 복구 문구와 보안 칩이 없으니 실제 자산을 넣지 마세요. 기획과 조립은 hex-aragon, 코드와 3D 모델은 AI 도구 Claude Code와 함께 만들었습니다. <a href="./">글 목록</a></footer></body></html>

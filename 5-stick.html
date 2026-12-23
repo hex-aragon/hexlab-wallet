@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>드럼스틱 하나에 전부 넣기</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="손목 상자가 달린 스틱에서, 손잡이 안에 보드와 센서와 배터리가 모두 들어간 스틱으로."><meta property="og:type" content="article"><meta property="og:title" content="드럼스틱 하나에 전부 넣기"><meta property="og:description" content="손목 상자가 달린 스틱에서, 손잡이 안에 보드와 센서와 배터리가 모두 들어간 스틱으로."><meta property="og:image" content="https://hex-aragon.github.io/hexlab-wallet/img/stick-one.jpg"><meta property="og:url" content="https://hex-aragon.github.io/hexlab-wallet/5-stick.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><nav class="top" aria-label="블로그"><a href="./">헥스랩 월렛 개발기</a><a href="how-it-works.html">작동 원리</a><a href="build-guide.html">조립 안내</a><a href="https://hex-aragon.github.io/air-band/">Air Band</a></nav>
+<header class="head"><h1>드럼스틱 하나에 전부 넣기</h1><p>손목 상자가 달린 스틱에서, 손잡이 안에 보드와 센서와 배터리가 모두 들어간 스틱으로.</p><small>헥스랩 월렛 개발기 5편 · 2026년 12월 23일</small></header>
+<article><p>같은 NU40 보드로 만드는 것이 하나 더 있습니다. 허공을 치면 드럼 소리가 나는 <a href="https://hex-aragon.github.io/air-band/">에어 밴드</a>입니다. 가진 보드는 세 개라서 지갑에 하나, 왼손과 오른손 스틱에 하나씩 쓰기로 했습니다.</p>
+<h2>손목 상자 방식</h2><p>처음에는 스틱을 가볍게 하려고 손잡이에 센서만 넣고, 보드와 배터리는 손목에 차는 상자에 넣었습니다.</p>
+<figure class="wide"><img src="img/stick-old.jpg" alt="팔에 찬 상자와 손에 쥔 드럼스틱" loading="lazy"><figcaption>손목 상자 방식. 상자와 스틱은 가는 선으로만 이어집니다.</figcaption></figure>
+<blockquote>“손목 상자랑 스틱이랑 결합해야 하는데 저렇게 해서 결합되는 거야?”</blockquote>
+<div class="oops"><b>그림이 오해를 만들었습니다</b><p>분해한 그림만 보여 주니 두 부품을 끼워 맞추는 것처럼 보였습니다. 완성해서 쥔 모습을 먼저 그렸어야 했습니다.</p><p>더 큰 실수도 있었습니다. 옛 모델은 보드를 70 × 45 mm로 잡고 있었습니다. 실제는 21 × 80.3 mm입니다.</p></div>
+<blockquote>“스틱 하나에 모든 게 담겨 있고, 손잡이 부분에 보드랑 IMU 센서를 넣나 싶었는데 아니야?”</blockquote>
+<h2>손잡이 하나로 합쳤습니다</h2><p>손목 상자를 없앴습니다. 보드, 배터리, 움직임 센서(IMU)가 172 × 28 × 21 mm 손잡이 안에 들어갑니다. 앞에는 나무 드럼스틱을 꽂아 볼트로 관통합니다. 휘두르다 빠져 날아가면 위험하기 때문입니다.</p>
+<figure class="wide"><img src="img/stick-one.jpg" alt="손잡이 안에 부품이 모두 들어간 드럼스틱의 완성과 분해 모습" loading="lazy"><figcaption>일체형 스틱. 뒤쪽에 USB 구멍과 손목 끈 구멍이 있습니다.</figcaption></figure>
+<h2>대신 납땜이 필요합니다</h2><p>좁은 손잡이에는 점퍼선 머리가 들어갈 자리가 없습니다. 센서 선 네 개는 납땜해야 하고, 흔들 때 선이 빠지지 않는 장점도 있습니다. 자르고, 납을 묻히고, 겹쳐 녹이고, 덮는 순서는 <a href="build-guide.html#solder">조립 안내</a>에 그림으로 정리했습니다.</p>
+<h2>남은 문제</h2><ul><li>전원 스위치가 없습니다. 지금은 안 쓸 때 배터리를 빼야 합니다.</li><li>센서 크기와 스틱 지름이 어림값입니다.</li><li>아직 출력해 보지 않았습니다. 무게와 손맛은 실제로 쥐어 봐야 압니다.</li></ul><nav class="next" aria-label="다른 글"><a href="4-case.html">← 케이스를 네 번 다시 그렸습니다</a><a href="./">글 목록 →</a></nav></article>
+<footer>헥스랩 월렛은 <b>테스트넷 전용 실험</b>입니다. 복구 문구와 보안 칩이 없으니 실제 자산을 넣지 마세요. 기획과 조립은 hex-aragon, 코드와 3D 모델은 AI 도구 Claude Code와 함께 만들었습니다. <a href="./">글 목록</a></footer></body></html>

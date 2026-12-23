@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>헥스랩 월렛 조립</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="선 여섯 개를 하나씩 눌러 보는 배선도, 납땜하는 법, 케이스와 드럼스틱의 3D 출력 순서."><meta property="og:type" content="article"><meta property="og:title" content="헥스랩 월렛 조립 안내"><meta property="og:description" content="선 여섯 개를 하나씩 눌러 보는 배선도, 납땜하는 법, 케이스와 드럼스틱의 3D 출력 순서."><meta property="og:image" content="https://hex-aragon.github.io/hexlab-wallet/img/wiring.jpg"><meta property="og:url" content="https://hex-aragon.github.io/hexlab-wallet/build-guide.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171918);--ink:light-dark(#161a18,#eef1ea);--soft:light-dark(#e9ece6,#262a28);--mute:light-dark(#59615c,#a9b1ab);--hit:#c8f169;--warn:light-dark(#b3261e,#ff8a80);--halo:light-dark(#e9ece6,#262a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gothic A1","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>div{max-width:1160px;margin:auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 10px;font-weight:800}h2{font-size:28px;line-height:1.2;margin:0 0 14px}h3{font-size:19px;margin:0 0 4px}
+p{max-width:64ch;margin:0 0 14px}.soft{background:var(--soft)}.warn{color:var(--warn);font-weight:600}
+.wire{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+svg{width:100%;height:auto;display:block}svg text{font:600 25px "Gothic A1","Malgun Gothic",sans-serif}
+#list{display:grid;gap:8px;margin:0 0 14px}
+button{font:inherit;color:inherit;background:var(--bg);border:2px solid transparent;border-radius:8px;min-height:52px;padding:8px 12px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;text-align:left;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);background:var(--hit);color:#161a18}button:focus-visible{outline:3px solid #1d6fd6;outline-offset:2px}
+button i{width:22px;height:22px;border-radius:50%;border:2px solid #fff}button b{display:block;line-height:1.3}button span span{font-size:15px}
+g.w{transition:opacity .15s}svg.pick g.w{opacity:.13}svg.pick g.w.on{opacity:1}
+img{max-width:100%;height:auto;display:block;border-radius:6px}
+ol{padding-left:1.3em;margin:0;max-width:64ch}li{margin:0 0 10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:700px){.wire,.two{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){g.w{transition:none}}
+figure{margin:0}figcaption{margin-top:10px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:22px}@media(max-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.four{grid-template-columns:minmax(0,1fr)}.four svg{max-width:240px}}</style><style>.top{background:#1b2745;display:flex;flex-wrap:wrap;gap:4px 22px;padding:8px max(5vw,16px);border:0;font-size:15px}.top a{color:#fff;text-decoration:none;line-height:40px}.top a:first-child{font-weight:700;margin-right:auto}</style></head><body><nav class="top" aria-label="블로그"><a href="./">헥스랩 월렛 개발기</a><a href="how-it-works.html">작동 원리</a><a href="build-guide.html">조립 안내</a><a href="https://hex-aragon.github.io/air-band/">Air Band</a></nav>
+<section class="soft"><div><h1>선 6개를 꽂습니다</h1>
+<p><b>먼저 USB와 배터리를 모두 뽑습니다.</b> 보드는 <b>부품이 보이는 면이 나를, USB가 아래로</b> 오게 놓습니다. 선을 누르면 그 선만 보입니다.</p>
+<div class="wire"><svg id="pic" viewBox="0 0 720 790" role="img" aria-label="화면과 부저를 보드 핀에 잇는 배선도"></svg>
+<div><div id="list"></div><p>선 색은 제가 쓴 색입니다. 색보다 <b>부품에 적힌 글자</b>가 우선입니다. 부저는 S와 − 글자를 보고 정하세요.</p>
+<p class="warn">VBAT, VIN, VBUS, P0.02와 부저 가운데 핀은 비워 둡니다.</p></div></div></div></section>
+<section><div class="two"><div><h2>화면 뒤집어 꽂을 때</h2>
+<p>핀은 화면 뒷면으로 나옵니다. <b>뒷면이 보이고 핀이 아래</b>에 있으면 왼쪽부터 GND, VCC, SCL, SDA입니다. 앞면에서 핀이 위에 있을 때와 순서가 같습니다.</p>
+<svg viewBox="0 0 400 270" role="img" aria-label="화면 뒷면, 핀이 아래. 왼쪽부터 GND VCC SCL SDA"><rect x="70" y="10" width="260" height="200" rx="10" fill="#17181c"/><rect x="110" y="18" width="180" height="42" fill="#c07a28"/><text x="200" y="118" fill="#fff" text-anchor="middle">화면 뒷면</text>
+<g text-anchor="middle"><circle cx="125" cy="180" r="13" fill="#8a5a3c" stroke="#fff" stroke-width="3"/><circle cx="175" cy="180" r="13" fill="#d62828" stroke="#fff" stroke-width="3"/><circle cx="225" cy="180" r="13" fill="#f0c419" stroke="#fff" stroke-width="3"/><circle cx="275" cy="180" r="13" fill="#ef7d1a" stroke="#fff" stroke-width="3"/><g fill="currentColor"><text x="105" y="245" style="font-size:21px">GND</text><text x="168" y="245" style="font-size:21px">VCC</text><text x="232" y="245" style="font-size:21px">SCL</text><text x="293" y="245" style="font-size:21px">SDA</text></g></g></svg></div>
+<div><h2>꽂은 뒤 확인</h2><ol><li>3V3과 GND 선이 서로 바뀌지 않았는지 한 번 더 봅니다.</li><li><b>배터리 없이 USB만</b> 꽂습니다.</li><li>삑 소리가 나고 화면에 지갑 첫 화면이 나오면 성공입니다.</li><li>화면이 안 켜지면 USB를 뽑고 SDA와 SCL을 봅니다. 고친 뒤 USB를 다시 꽂아야 화면을 찾습니다. 소리만 안 나면 S 선을 봅니다.</li><li>뜨거워지거나 냄새가 나면 바로 USB를 뽑습니다.</li></ol></div></div></section>
+<section class="soft"><div class="two"><div><h2>배터리는 맨 마지막</h2><ol><li>화면과 소리가 되는 것을 본 뒤 USB를 뽑습니다.</li><li>구멍 2개짜리 단자에 꽂습니다. 위쪽 4개짜리는 아닙니다.</li><li><b>빨강이 위(USB 반대쪽), 검정이 아래</b>입니다.</li><li>부드럽게 안 들어가면 멈춥니다. 반대로 꽂으면 보드나 배터리가 상할 수 있습니다.</li><li>부풀거나 찍힌 배터리는 쓰지 않습니다.</li></ol></div><img src="img/battery.jpg" alt="배터리 단자 위치와 빨강 검정 방향" style="max-height:560px;margin:auto"></div></section>
+<section><div><h2>지갑 케이스</h2><p>검은 유리판과 둥근 버튼만 남겼습니다. 선을 납땜하면 위쪽 16.4 mm 버전, 안 하면 아래쪽 28 mm 버전입니다. 앞면은 49 × 91.5 mm입니다. 배터리는 보드 왼쪽의 버튼 뒤에, 부저는 왼쪽 아래에 들어갑니다. 아직 출력해 본 적이 없는 모델입니다.</p><img src="img/case-4.jpg" alt="지갑 케이스 두 버전의 앞모습과 분해 모습"></div></section>
+<section class="soft"><div class="two"><div><h2>출력 전에 잴 곳</h2><ol><li>보드 면에서 꽂힌 점퍼선 머리 끝까지 높이. 18 mm까지 들어갑니다.</li><li>화면에서 켜지는 부분의 가로, 세로와 위치</li><li>부저 전체 높이. 12 mm로 만들었습니다.</li><li>배터리 플러그가 보드 옆으로 튀어나온 길이. 4 mm까지 들어갑니다.</li></ol></div><div><h2>출력 순서</h2><ol><li><b>test_front_5mm</b>를 뽑아 화면 창과 버튼 구멍을 맞춰 봅니다.</li><li>맞으면 front와 back을 서포트 없이 뽑습니다.</li><li>버튼 4개는 서포트를 켜고 채움 100%로 뽑습니다.</li><li>검은 유리판을 앞 홈에 붙입니다. 버튼, 화면, 부저, 보드, 배터리 순서로 넣고 아래쪽 턱을 먼저 걸고 위쪽을 M2 × 8 mm 태핑 나사 2개로 닫습니다.</li></ol></div></div></section>
+<section><div><h2>납땜 안 함과 납땜, 무엇이 다른가</h2><p>같은 자로 그린 옆모습입니다. 두께는 핀 위로 솟은 점퍼선 머리가 정합니다. 그 머리를 없애는 것이 납땜입니다.</p>
+<div class="two"><figure><svg viewBox="0 0 400 330" role="img" aria-label="점퍼선을 꽂으면 케이스 두께 28 mm"><rect x="20" y="20" width="330" height="280" rx="16" fill="none" stroke="currentColor" stroke-width="4"/><rect x="60" y="238" width="250" height="16" fill="#1c4a3c"/><rect x="150" y="213" width="70" height="25" fill="#222"/><g fill="#c9a227"><rect x="160" y="150" width="6" height="104"/><rect x="185" y="150" width="6" height="104"/><rect x="204" y="150" width="6" height="104"/></g><g fill="#33363a" stroke="#777" stroke-width="2"><rect x="152" y="73" width="22" height="140"/><rect x="176" y="73" width="22" height="140"/><rect x="198" y="73" width="22" height="140"/></g><path d="M163 73q0-26 40-26h110M187 73q0-16 30-16h96M209 73q0-6 20-6h84" fill="none" stroke="#d62828" stroke-width="6"/><text x="236" y="140" fill="currentColor">점퍼선</text><text x="236" y="170" fill="currentColor">머리</text><text x="70" y="286" fill="currentColor">보드</text><path d="M372 20v280M364 20h16M364 300h16" stroke="var(--warn)" stroke-width="4"/></svg><figcaption><b>납땜 안 함: 28 mm</b><br>지금처럼 꽂으면 끝입니다. 언제든 다시 뺄 수 있습니다. 두껍고, 흔들리면 선이 빠질 수 있습니다. <b>스틱에는 쓸 수 없습니다.</b></figcaption></figure>
+<figure><svg viewBox="0 0 400 330" role="img" aria-label="핀을 잘라 납땜하면 케이스 두께 16.4 mm"><rect x="20" y="134" width="330" height="166" rx="16" fill="none" stroke="currentColor" stroke-width="4"/><rect x="60" y="238" width="250" height="16" fill="#1c4a3c"/><rect x="150" y="213" width="70" height="25" fill="#222"/><g fill="#c9a227"><rect x="160" y="193" width="6" height="61"/><rect x="185" y="193" width="6" height="61"/><rect x="204" y="193" width="6" height="61"/></g><path d="M163 200h-86M188 196v-14H77M207 200h100" fill="none" stroke="#d62828" stroke-width="6"/><g fill="#c4c8cc" stroke="#888" stroke-width="2"><circle cx="163" cy="200" r="9"/><circle cx="188" cy="197" r="9"/><circle cx="207" cy="200" r="9"/></g><text x="224" y="186" fill="currentColor">납</text><text x="70" y="286" fill="currentColor">보드</text><path d="M372 134v166M364 134h16M364 300h16" stroke="var(--warn)" stroke-width="4"/></svg><figcaption><b>납땜: 16.4 mm</b><br>핀을 2 mm만 남기고 잘라 선을 붙입니다. 얇고 흔들려도 안 빠집니다. 자른 핀은 되돌릴 수 없고 인두가 필요합니다.</figcaption></figure></div></div></section>
+<section class="soft"><div><h2 id="solder">납땜하는 법</h2><p><b>USB와 배터리를 모두 뺀 상태에서만</b> 합니다. 핀을 뽑아낼 필요는 없습니다. 준비물은 온도 조절 인두(320~350도), 송진이 든 실납 0.8 mm, 니퍼, 수축튜브, 잡아 줄 집게입니다. 선은 지금 쓰는 점퍼선을 잘라 쓰면 됩니다.</p>
+<div class="four"><figure><svg viewBox="0 0 220 170" aria-hidden="true"><rect x="10" y="130" width="200" height="14" fill="#1c4a3c"/><rect x="70" y="106" width="80" height="24" fill="#222"/><rect x="106" y="84" width="8" height="46" fill="#c9a227"/><path d="M106 72V28h8v44" fill="none" stroke="#c9a227" stroke-width="3" stroke-dasharray="6 5"/><path d="M20 58l84 20M20 98l84-18" stroke="#d62828" stroke-width="10" stroke-linecap="round"/></svg><figcaption><b>자르기</b><br>검은 받침 위로 2 mm만 남기고 자릅니다. 눈을 가리고 조각을 손으로 막습니다.</figcaption></figure>
+<figure><svg viewBox="0 0 220 170" aria-hidden="true"><rect x="10" y="130" width="200" height="14" fill="#1c4a3c"/><rect x="70" y="106" width="80" height="24" fill="#222"/><rect x="106" y="84" width="8" height="46" fill="#c9a227"/><circle cx="110" cy="86" r="11" fill="#c4c8cc"/><path d="M118 80l70-52" stroke="#777" stroke-width="12" stroke-linecap="round"/><path d="M102 80L36 32" stroke="#c4c8cc" stroke-width="5"/></svg><figcaption><b>양쪽에 납 묻히기</b><br>핀에 인두를 1~2초 대고 납을 조금 녹입니다. 피복을 3 mm 벗긴 선 끝에도 똑같이 합니다.</figcaption></figure>
+<figure><svg viewBox="0 0 220 170" aria-hidden="true"><rect x="10" y="130" width="200" height="14" fill="#1c4a3c"/><rect x="70" y="106" width="80" height="24" fill="#222"/><path d="M20 90h50" stroke="#d62828" stroke-width="14"/><path d="M70 90h38" stroke="#c98a4b" stroke-width="6"/><circle cx="110" cy="90" r="13" fill="#c4c8cc"/><path d="M120 82l70-52" stroke="#777" stroke-width="12" stroke-linecap="round"/></svg><figcaption><b>겹쳐서 녹이기</b><br>선을 옆으로 눕혀 핀에 대고 1~2초 녹입니다. 인두를 떼고 3초 동안 움직이지 않습니다.</figcaption></figure>
+<figure><svg viewBox="0 0 220 170" aria-hidden="true"><rect x="10" y="130" width="200" height="14" fill="#1c4a3c"/><rect x="70" y="106" width="80" height="24" fill="#222"/><path d="M20 90h50" stroke="#d62828" stroke-width="14"/><rect x="62" y="76" width="66" height="28" rx="9" fill="#1d6fd6"/></svg><figcaption><b>덮고 확인</b><br>수축튜브로 덮습니다. 튜브는 녹이기 전에 선에 끼워 둡니다. 살짝 당겨 보고 옆 핀과 닿지 않는지 봅니다.</figcaption></figure></div>
+<p>붙인 뒤에는 케이스를 닫기 전에 USB만 꽂아 소리와 화면을 확인합니다. <b>배터리에는 절대 납땜하지 않습니다.</b> 배터리는 지금 플러그 그대로 씁니다. 창문을 열고, 끝나면 손을 씻습니다. 처음이라면 남는 핀 조각으로 몇 번 연습하세요.</p></div></section>
+<section><div><h2>에어 밴드 스틱: 하나에 모두</h2><p>손잡이 안에 보드, 배터리, IMU가 다 들어갑니다. 손목 상자도 바깥 선도 없습니다. 손잡이는 172 × 28 × 21 mm이고 앞에 나무 드럼스틱을 50 mm 꽂아 M3 볼트로 관통합니다. IMU 선 4개(3V3, GND, P0.26 = SDA, P0.27 = SCL)는 납땜해야 합니다.</p><img src="img/stick-one.jpg" alt="일체형 스틱의 완성 모습, 연 모습, 분해 모습"><p style="margin-top:16px">아직 출력해 보지 않았습니다. IMU 크기와 스틱 지름은 어림값이라 재야 합니다.</p></div></section>
+<script>{
+const W=[['VCC','화면 VCC','왼쪽 1번 · 3V3','빨강','#d62828','M310 48V16H110V540H240'],
+['GND','화면 GND','왼쪽 3번 · GND','갈색','#8a5a3c','M270 48H60V620H240'],
+['SDA','화면 SDA','오른쪽 1번 · P0.28','주황','#ef7d1a','M390 48H500V540H420'],
+['SCL','화면 SCL','오른쪽 4번 · P0.03','노랑','#f0c419','M350 48V16H700V745H488V660H420'],
+['S','부저 S','오른쪽 2번 · P0.04','초록','#1f8f46','M592 556H535V580H420'],
+['−','부저 −','오른쪽 3번 · GND','파랑','#1d6fd6','M592 644H535V620H420']];
+const L=['3V3','VBAT','GND','VIN','VBUS'],R=['P0.28','P0.04','GND','P0.03','P0.02'],no=[1,3,4];
+const t=(x,y,s,a='middle',f='#fff',e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${f}" ${e}>${s}</text>`;
+const Q='style="font-size:22px"',X=(x,y)=>`<path d="M${x-9} ${y-9}l18 18m0-18l-18 18" stroke="#d62828" stroke-width="6"/>`;
+const pin=(x,y,off)=>`<circle cx="${x}" cy="${y}" r="13" fill="${off?'#777':'#e6c200'}" stroke="#fff" stroke-width="2"/>`;
+let h=`<rect x="220" y="26" width="220" height="190" rx="10" fill="#17181c"/><rect x="236" y="104" width="188" height="98" fill="#2b3a55"/>${t(330,162,'화면 앞면')}
+<rect x="216" y="290" width="228" height="464" rx="8" fill="#17181c"/>${t(330,345,'NU40 보드')}${t(330,385,'부품 면','middle','#b9c0ba')}<rect x="292" y="722" width="76" height="52" rx="6" fill="#c9cdd2"/>${t(330,757,'USB','middle','#161a18')}
+<rect x="572" y="530" width="112" height="140" rx="8" fill="#17181c"/><circle cx="648" cy="602" r="27" fill="#333" stroke="#888" stroke-width="3"/>${t(628,515,'부저','middle','currentColor')}`;
+['GND','VCC','SCL','SDA'].forEach((s,i)=>h+=t(252+i*52,94,s,'middle','#fff','style="font-size:20px"'));
+for(let i=0;i<5;i++){const y=540+i*40;h+=pin(240,y,no.includes(i))+pin(420,y,i==4)+t(259,y+8,L[i],'start',no.includes(i)?'#8b918d':'#fff',Q)+t(401,y+8,R[i],'end',i==4?'#8b918d':'#fff',Q);if(no.includes(i))h+=X(200,y);if(i==4)h+=X(456,y)}
+h+=pin(592,600,1);
+W.forEach((w,i)=>{const p=w[5].match(/[\d.]+/g),a=[+p[0],+p[1]],n=[i<2?240:420,[540,620,540,660,580,620][i]];
+h+=`<g class="w"><path d="${w[5]}" fill="none" stroke="var(--halo)" stroke-width="17"/><path d="${w[5]}" fill="none" stroke="${w[4]}" stroke-width="10" stroke-linejoin="round"/>${[a,n].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="14" fill="${w[4]}" stroke="#fff" stroke-width="3"/>`).join('')}</g>`});
+h+=t(620,565,'S')+t(620,652,'−');
+const pic=document.getElementById('pic'),list=document.getElementById('list');pic.innerHTML=h;
+list.innerHTML=W.map(w=>`<button type="button" aria-pressed="false"><i style="background:${w[4]}"></i><span><b>${w[1]} → ${w[2]}</b><span>${w[3]} 선</span></span></button>`).join('');
+const gs=[...pic.querySelectorAll('g.w')],bs=[...list.children];
+bs.forEach((b,i)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';bs.forEach((c,j)=>{const v=on&&i===j;c.setAttribute('aria-pressed',v);gs[j].classList.toggle('on',v)});pic.classList.toggle('pick',on)}));
+}</script></body></html>
