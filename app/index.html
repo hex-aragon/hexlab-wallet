@@ -6,23 +6,18 @@
 <meta name="theme-color" content="#101211">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>헥스랩 월렛</title>
-  <script type="module" crossorigin src="./assets/index-JJj9zPoK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bvr1MBGy.css">
+  <script type="module" crossorigin src="./assets/index-VJTYWn4O.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-kxsLQI4_.css">
 </head>
 <body>
-<header><button id="device" class="device"><i></i><span id="devname">보드 연결</span></button><span id="online" class="tag">온라인</span></header>
-<main>
-  <section id="p-wallet">
-    <div class="account"><span>계정</span><button id="copy" class="mono" title="주소 복사">보드를 연결하세요</button></div>
-    <div class="actions"><button id="a-receive">받기</button><button id="a-send" class="main">보내기</button></div>
-    <h2>네트워크 잔액</h2><div id="assets" class="list"></div>
-    <p id="fresh" class="note"></p>
-  </section>
-  <section id="p-agent" hidden>
-    <div id="log" aria-live="polite"></div>
-  </section>
-  <section id="p-activity" hidden><h2>서명 보관함</h2><p class="note">서명이 끝난 거래입니다. 인터넷이 연결되면 자동으로 전송합니다.</p><div id="outbox" class="list"></div></section>
-  <section id="p-settings" hidden>
+<header><b class="brand">헥스랩 월렛</b><button id="device" class="device"><i></i><span id="devname">보드 연결</span></button><span class="grow"></span><select id="net" aria-label="네트워크"></select><button id="gear" class="icon" aria-label="설정">⚙</button></header>
+<main><div id="log" aria-live="polite"></div></main>
+<footer id="dock">
+  <div class="quick" role="toolbar" aria-label="자주 쓰는 기능"><button data-q="send">💸 송금</button><button data-q="address">📍 내 주소</button><button data-q="tx">🔎 TX 조회</button><button data-q="balance">💰 잔액</button><button data-q="history">🕘 기록<b id="count" hidden></b></button></div>
+  <form id="ask"><button type="button" id="mic" aria-label="말하기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><input id="text" autocomplete="off" enterkeyhint="send" aria-label="요청" placeholder="메시지 · 예: 민수에게 0.001 보내줘"><button class="main" aria-label="보내기">↑</button></form>
+  <p class="foot"><span id="online">온라인</span> · 서명은 보드에서만 합니다</p>
+</footer>
+<section id="settings" class="sheet" hidden role="dialog" aria-label="설정"><div class="sheethead"><h2>설정</h2><button id="close">닫기</button></div>
     <h2>에이전트 규칙</h2>
     <label class="line"><span>에이전트 제안 받기<small>끄면 새 거래를 만들지 않습니다</small></span><input type="checkbox" id="enabled"></label>
     <label class="line"><span>바로 보드로 보내기<small>주소록에 있고 검사를 통과한 제안만</small></span><input type="checkbox" id="auto"></label>
@@ -31,15 +26,15 @@
     <h2>로컬 AI</h2><p id="aitext" class="note">이 기기 안에서만 실행됩니다. 처음 한 번 약 480MB를 내려받으면 이후 오프라인에서도 동작합니다.</p><button id="ai">AI 모델 받기</button>
     <h2>주소록</h2><div id="friends" class="list"></div>
     <form id="add"><input id="fname" maxlength="10" placeholder="이름" aria-label="이름"><input id="faddr" placeholder="0x 주소" aria-label="주소" autocapitalize="off" autocomplete="off"><button>추가</button></form>
-    <h2>연결 서버</h2><p class="note">보드가 거래를 완성하므로 번들러가 필요 없습니다. 기본은 공개 노드이며, 내 노드 주소를 넣으면 외부 서비스 없이 동작합니다.</p>
+    <h2>가스비 무료 중계</h2><p class="note">누구나 쓰는 공용 서버가 가스비를 대신 냅니다. 서버는 보드가 서명한 금액 · 받는 곳을 바꿀 수 없고, 늦추거나 거절만 할 수 있습니다. 그때는 직접 보내기를 쓰세요. 내 중계 서버 주소로 바꿀 수 있습니다.</p>
+    <p id="relaystate" class="note"></p>
+    <form id="relayform"><input id="relayurl" placeholder="기본 공용 서버" aria-label="중계 서버 주소" autocapitalize="off" autocomplete="off"><button>저장</button></form>
+    <h2>연결 서버</h2><p class="note">직접 보내기는 보드가 거래를 완성하므로 번들러가 필요 없습니다. 기본은 공개 노드이며, 내 노드 주소를 넣으면 외부 서비스 없이 동작합니다.</p>
     <form id="nodes"><select id="nchain" aria-label="네트워크"></select><input id="nrpc" placeholder="RPC 주소" aria-label="RPC 주소"><button>저장</button></form>
     <h2>보드 버튼</h2>
     <dl class="keys"><dt>RESET</dt><dd>한 번: 다시 시작. 키는 지워지지 않음</dd><dt>BACK</dt><dd>거절 · 처음 화면</dd><dt>NEXT</dt><dd>다음 화면 · 1.5초: 전원 끄기</dd><dt>OK</dt><dd>다음 확인 · 마지막 장에서 1초: 서명</dd></dl>
     <button id="off">보드 연결 끊기</button>
   </section>
-</main>
-<form id="ask" hidden><button type="button" id="mic" aria-label="말하기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg></button><input id="text" autocomplete="off" enterkeyhint="send" aria-label="요청" placeholder="베이스에서 민수에게 0.001 보내줘"><button class="main">요청</button></form>
-<nav><button data-p="wallet">지갑</button><button data-p="agent">에이전트</button><button data-p="activity">활동<b id="count" hidden></b></button><button data-p="settings">설정</button></nav>
 <p id="toast" role="status" hidden></p>
 </body>
 </html>
