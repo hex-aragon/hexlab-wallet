@@ -1,0 +1,126 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lift · 3D 동작실</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:14px;max-width:540px;background:#0b2425;color:#f7faf3;font:16px/1.5 system-ui;word-break:keep-all}header,div{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:800;margin:3px 0 12px}a,small{color:#c8fe82;text-decoration:none}button,select{font:inherit;font-size:14px;color:inherit;background:#244143;border:0;border-radius:13px;padding:11px 6px;flex:1;min-width:0;cursor:pointer;font-weight:650}select{font-size:18px;padding:12px}button.active,#play{color:#102c29;background:#c8fe82}canvas{width:100%;display:block;touch-action:none;cursor:grab}section{background:radial-gradient(ellipse at 50% 40%,#315453,#143435 78%);margin:10px 0;border-radius:22px;overflow:hidden;position:relative}aside{position:absolute;top:10px;left:14px;font-size:12px;color:#d7e7df;pointer-events:none}p{margin:8px 0;font-size:14px;color:#c2d7d4}input{width:100%;accent-color:#c8fe82;margin:14px 0}strong{display:block;font-size:18px;margin:7px 0 0}footer{padding:13px 16px;background:#173738;border-radius:16px;margin-top:12px}#cue{min-height:54px}#views{padding:0 10px 10px}#views button{font-size:13px}#back{font-size:14px}#big{position:absolute;right:10px;top:9px;padding:6px 11px}body:fullscreen{overflow:auto}body:fullscreen section{max-width:64vh;margin:8px auto}
+</style>
+<header><a href="./" id=back>‹ Lift 홈</a> MOTION　/　3D <small id=count></small></header>
+<div><button style="flex:0 0 41px" onclick="pick(id+9)" aria-label="이전 운동">❮</button><select id=list aria-label="운동 선택" onchange="pick(+this.value)"></select><button style="flex:0 0 41px" onclick="pick(id+1)" aria-label="다음 운동">❯</button></div>
+<section><aside>↔ 드래그로 회전<br><span style="color:#ffb574">●</span> 집중 부위</aside><button id=big onclick="document.fullscreenElement?document.exitFullscreen():document.body.requestFullscreen?.()">⛶</button>
+<canvas id=screen3 width=840 height=740 aria-label="회전 가능한 운동 시범"></canvas>
+<div id=views><button onclick="view(0)">측면</button><button onclick="view(1)">사선</button><button onclick="view(2)">정면</button><button onclick="view(3)">위에서</button></div></section>
+<div id=steps></div>
+<strong id=cue></strong>
+<input id=seek type=range min=0 max=1000 value=0 aria-label="동작 구간 이동">
+<div><button onclick="toggle()" id=play></button><button id=speed onclick="rate=rate===1?.5:rate===.5?.25:1;this.textContent=rate+'×'">1×</button><button onclick="jump(0)">↺ 처음</button><button id=swap onclick="side*=-1;draw()">좌우 교체</button></div>
+<footer><small id=focus></small><p id=hint></p><p>편한 범위에서 천천히 따라 하세요. 통증이 생기면 멈추세요. 시범은 반복되며 횟수가 자동 기록되지는 않아요.</p></footer>
+<script>
+const $=x=>document.getElementById(x),data=[
+['누워서 발꿈치 밀기','복부','무릎을 세우고 양발을 놓아요','배에 힘을 주고 한쪽 뒤꿈치를 밀어요','골반을 고정하고 발을 당겨요','허리가 뜨기 전까지만 다리를 뻗어요.'],
+['글루트 브리지','둔근','누워서 발을 골반 너비로 놓아요','발바닥으로 밀며 골반을 들어요','등과 골반을 천천히 내려요','어깨부터 무릎까지 길게 이어져요. 허리를 과하게 젖히지 마세요.'],
+['의자 스쿼트','허벅지 · 둔근','흔들리지 않는 의자 앞에 서요','엉덩이를 뒤로 보내 살짝 앉아요','발 전체로 바닥을 밀고 일어나요','의자는 벽에 고정하고 필요하면 더 높은 의자를 사용하세요.'],
+['벽 힙힌지','고관절','벽을 등지고 무릎을 살짝 풀어요','엉덩이로 뒤쪽 벽을 터치해요','엉덩이를 앞으로 가져오며 서요','등을 길게 유지하고 무릎이 앞으로 과하게 밀리지 않게 해요.'],
+['버드독','복부 · 둔근','손은 어깨 아래, 무릎은 골반 아래','반대쪽 팔과 다리를 길게 뻗어요','골반을 수평으로 유지하며 돌아와요','몸이 흔들리면 다리만 먼저 연습하세요.'],
+['옆으로 누워 다리 들기','옆 엉덩이','옆으로 누워 아래쪽 무릎을 굽혀요','위쪽 다리를 몸통과 나란히 들어요','골반을 유지하며 천천히 내려요','머리를 받치고 발끝을 정면으로 두세요. 양쪽을 번갈아 연습하세요.'],
+['맨몸 스쿼트','허벅지 · 둔근','발바닥 전체로 지지해요','무릎을 발끝 방향으로 보내며 앉아요','숨을 내쉬며 바닥을 밀어요','뒤꿈치가 뜨거나 등이 말리기 전까지만 앉으세요.'],
+['높인 케틀벨 데드리프트','둔근 · 허벅지 뒤','받침 위 손잡이를 두 손으로 잡아요','팔을 길게 두고 바닥을 밀어 서요','엉덩이를 뒤로 빼며 받침에 놓아요','안정된 받침을 쓰고 가벼운 기구로 연습하세요.'],
+['고블릿 스쿼트','허벅지 · 둔근','덤벨을 가슴 가까이 안아요','발 전체를 붙이고 천천히 앉아요','가슴과 골반을 함께 올려요','가벼운 덤벨을 잡고 무릎이 안쪽으로 모이지 않게 하세요.'],
+['케틀벨 데드리프트','둔근 · 허벅지 뒤','엉덩이를 뒤로 빼고 손잡이를 잡아요','발로 밀어 일어나고 허리를 세워요','고관절부터 접으며 바닥에 놓아요','등이 말리면 높인 케틀벨 단계로 돌아가세요. 중량은 전문가와 자세를 확인한 뒤 추가하세요.']]
+const {sin,cos,PI,hypot}=Math,add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,k)=>a.map(x=>x*k),sub=(a,b)=>add(a,mul(b,-1)),mix=(a,b,t)=>add(a,mul(sub(b,a),t)),unit=a=>mul(a,1/(hypot(...a)||1)),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],X=[1,0,0],Y=[0,1,0],Z=[0,0,1],up=a=>[sin(a),cos(a),0],offset=(a,x,y,z)=>add(a,[x,y,z])
+const canvas=$('screen3'),gl=canvas.getContext('webgl',{antialias:true,alpha:true}),ctx=gl?null:canvas.getContext('2d')
+if(gl){
+let pr=gl.createProgram()
+for(let [type,src] of [[gl.VERTEX_SHADER,'attribute vec3 p,c;varying vec3 color;void main(){gl_Position=vec4(p,1.);color=c;}'],[gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}']]){
+let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(pr,s)}
+gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+for(let i=0;i<2;i++){let a=gl.getAttribLocation(pr,i?'c':'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,12*i)}
+gl.enable(gl.DEPTH_TEST)}
+let id,side=1,t=0,rate=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,yaw,pitch,verts=[],center,size,cam,hor,ver
+const mint=[.2,.87,.77],pants=[.19,.34,.48],skin=[.97,.73,.54],orange=[1,.53,.21],shoe=[.88,.97,.92],metal=[.63,.97,.33],base=[.27,.45,.46],dark=[.09,.17,.21],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+function vertex(p,c){let q=sub(p,center);return [dot(q,hor)*size*.88,dot(q,ver)*size,-dot(q,cam)*.3,...c]}
+function tri(a,b,c){verts.push(...a,...b,...c)}
+function tube(a,b,profile,col,wide=1,axis=Z){
+let d=sub(b,a),u=unit(d),v=unit(cross(u,Math.abs(dot(u,axis))>.98?(Math.abs(u[0])>.95?Y:X):axis)),w=cross(v,u),last,N=gl?16:10
+for(let [h,r] of profile){let row=[],o=add(a,mul(d,h))
+for(let i=0;i<=N;i++){let angle=i*2*PI/N,n=add(mul(v,cos(angle)),mul(w,sin(angle)*wide)),p=add(o,mul(n,r)),light=.73+.31*dot(unit(n),unit(add(add(cam,ver),mul(hor,-.6))))
+row.push(vertex(p,mul(col,light)));if(i&&last){tri(last[i-1],last[i],row[i]);tri(last[i-1],row[i],row[i-1])}}
+last=row}}
+function limb(a,b,r,s,c){tube(a,b,[[-.09,.01],[0,r],[.28,r*1.04],[.9,s],[1,s*.9],[1.08,.005]],c)}
+function oval(o,r,c,axis=Y,h=r,w=1,lat=Z){tube(add(o,mul(axis,-h)),add(o,mul(axis,h)),Array.from({length:9},(_,i)=>[(1-cos(PI*i/8))/2,r*sin(PI*i/8)]),c,w,lat)}
+function box(o,x,y,z,c){let pts=Array.from({length:8},(_,i)=>offset(o,i&1?x:-x,i&2?y:-y,i&4?z:-z));for(let [a,b,d,f,k] of [[0,1,3,2,.78],[4,5,7,6,.88],[1,5,7,3,.65],[0,4,6,2,.7],[2,3,7,6,1],[0,1,5,4,.5]]){let q=[a,b,d,f].map(i=>vertex(pts[i],mul(c,k)));tri(q[0],q[1],q[2]);tri(q[0],q[2],q[3])}}
+function model(f){
+let sup=id<2,bird=id===4,lying=id===5,dead=id===7||id===9,hinge=id===3,squat=[2,6,8].includes(id),g=dead?1-f:f
+let shin=g*(hinge?.09:dead?.32:.41),thigh=g*(hinge?.64:dead?(id===7?.89:1.28):id===2?1.52:1.49),lean=g*(hinge?1.02:dead?(id===7?.87:1.09):.58)
+let H=add(mul(up(shin),.43),mul(up(-thigh),.44));H[1]+=.085
+let U=up(lean),L=Z
+if(sup){U=[-cos(.47*f*id),-sin(.47*f*id),0];H=[-.55-.55*U[0],.12-.55*U[1],0]}
+if(bird){H=[-.24,.52,0];U=X}
+if(lying){H=[0,.19,0];U=mul(X,-1);L=mul(Y,-side)}
+let F=cross(U,L),at=(u,v=0,l=0)=>add(add(add(H,mul(U,u)),mul(F,v)),mul(L,l)),S=at(.55)
+box([0,-.024,0],1.36,.02,.66,[.16,.32,.33])
+for(let i=-5;i<=5;i++)box([i*.25,-.004,0],.0015,.001,.66,base)
+for(let i=-2;i<=2;i++)box([0,-.004,i*.25],1.36,.001,.0015,base)
+if(id===2){box([-.405,.49,0],.21,.025,.265,base);for(let i of [-1,1])for(let j of [-1,1])box([-.405+.17*i,.235,.21*j],.018,.235,.018,base);box([-.625,.7,0],.02,.22,.26,base)}
+if(hinge){box([-.355,.57,0],.012,.57,.25,base)}
+oval(H,.125,id===0?pants:orange,U,.134,1.43,L)
+tube(at(.05),at(.59),[[0,.122],[.21,.106],[.4,.108],[.75,.135],[.89,.13],[1,.071]],mint,1.44,L)
+if(id===0||bird)tube(at(.115),at(.23),[[0,.115],[1,.114]],orange,1.43,L)
+limb(S,at(.69),.073,.059,skin)
+oval(at(.735,.022),.098,skin,U,.128,.9,L)
+oval(at(.79,.009),.102,dark,U,.087,.93,L)
+oval(at(.727,.117),.016,skin,U,.022,1,L)
+let grip=offset(S,.06,-.607,0)
+if(dead){
+let bottom=id===7?.085+.43*cos(.32)+.44*cos(.89)+.55*cos(.87)-.607-.258:0
+if(id===7)box([.2,bottom/2,0],.22,bottom/2,.17,base)
+oval(offset(grip,0,-.16,0),.1,metal)
+limb(offset(grip,0,0,-.103),offset(grip,0,0,.103),.018,.018,dark)
+for(let s of [-1,1])limb(offset(grip,0,0,s*.095),offset(grip,0,-.145,s*.074),.016,.016,dark)
+}
+if(id===8){let o=at(.43,.245);limb(offset(o,0,0,-.14),offset(o,0,0,.14),.023,.023,dark);for(let s of [-1,1])oval(offset(o,0,0,.138*s),.077,metal,Z,.04,1,X)}
+for(let s of [-1,1]){
+let A=at(.535,0,s*.19),E=offset(A,.02,-.303,s*.035),B=offset(E,.075,-.29,0),P=at(0,0,s*.105),K=[.43*sin(shin),.085+.43*cos(shin),s*(dead?.228:.16)],D=[0,.085,s*(dead?.24:.17)],foot=X
+if(squat&&id!==8){let a=.18+1.43*f;E=offset(A,.306*sin(a),-.306*cos(a),0);B=offset(E,.29*sin(a+.19),-.29*cos(a+.19),0)}
+if(id===8){E=at(.24,.108,s*.185);B=at(.43,.245,s*.069)}
+if(dead){E=offset(A,.033,-.31,-s*.065);B=offset(grip,0,0,s*.054)}
+if(hinge){E=at(.24,.05,s*.229);B=at(.015,.109,s*.155)}
+if(sup){D=[.46+(id===0&&side===s?.38*f:0),.08,s*.105];let d=sub(D,P),h=Math.sqrt(Math.max(0,.435**2-dot(d,d)/4));K=add(mix(P,D,.5),mul(unit([-d[1],d[0],0]),h));E=[-.27,.069,s*.228];B=[.018,.046,s*.25];foot=id===0&&s===side?up(1.57-f*1.16):X}
+if(bird){let k=s===side?f:0,a=s!==side?f:0
+K=offset(P,-.44*sin(k*PI/2),-.44*cos(k*PI/2),0);D=offset(K,-.43,0,0);foot=mul(X,-1)
+E=offset(A,.27*sin(a*PI/2),-.24*cos(a*PI/2),0);B=offset(E,.27*sin(a*PI/2),-.24*cos(a*PI/2),0)}
+if(lying){let top=s!==side,a=top?.47*f:0;K=offset(P,.44*cos(a),.44*sin(a),0);D=offset(K,top?.43*cos(a):.19,top?.43*sin(a):0,top?0:-.38*side);foot=mul(Z,side)
+E=top?offset(A,.19,-.079,.21*side):[-.83,.064,.06*side];B=top?[-.18,.042,.29*side]:[-.69,.078,0]}
+limb(A,E,.068,.047,skin);limb(A,mix(A,E,.32),.079,.069,mint);limb(E,B,.05,.032,skin);oval(B,.042,skin,unit(sub(B,E)),.062)
+limb(P,K,.102,.067,squat||dead?orange:pants);oval(K,.068,pants);limb(K,D,.067,.042,pants)
+oval(add(offset(D,0,-.025,0),mul(foot,.053)),.053,shoe,foot,.13,1,X)
+}}
+function draw(){
+let phase=t<.15?0:t<.47?1:t<.6?2:3,f=t<.15?0:t<.47?(1-cos((t-.15)*PI/.32))/2:t<.6?1:(1+cos((t-.6)*PI/.4))/2
+let j=phase===0?0:phase===3?2:1
+$('cue').textContent=data[id][2+j]
+Array.from($('steps').children).forEach((b,i)=>b.classList.toggle('active',j===i));$('seek').value=t*1000
+let floor=[0,1,4,5].includes(id)
+center=floor?[0,.235,0]:[0,.89,0];size=floor?(id===4?.79:.91):.92
+if(pitch>1)size=.79
+cam=[sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch)];hor=[cos(yaw),0,-sin(yaw)];ver=cross(cam,hor);verts=[];model(f)
+if(gl){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,verts.length/6)}
+else{ctx.clearRect(0,0,840,740);let faces=[];for(let i=0;i<verts.length;i+=18)faces.push(i)
+faces.sort((a,b)=>verts[b+2]+verts[b+8]+verts[b+14]-verts[a+2]-verts[a+8]-verts[a+14])
+for(let i of faces){ctx.beginPath();for(let k of [i,i+6,i+12])ctx.lineTo(420*(1+verts[k]),370*(1-verts[k+1]));ctx.closePath();ctx.strokeStyle=ctx.fillStyle='rgb('+verts.slice(i+3,i+6).map(x=>Math.round(255*x)).join(',')+')';ctx.lineWidth=.7;ctx.fill();ctx.stroke()}}
+}
+function view(i){yaw=[0,.62,PI/2,0][i];pitch=[.04,.23,.07,1.55][i];Array.from($('views').children).forEach((b,j)=>b.classList.toggle('active',i===j));draw()}
+function pick(n){id=n%10;t=0;side=1;$('list').value=id;$('count').textContent=String(id+1).padStart(2,'0')+' / 10';$('focus').textContent='집중 부위　'+data[id][1];$('hint').textContent=data[id][5];$('swap').hidden=![0,4,5].includes(id);view([0,1,4,5].includes(id)?1:0);history.replaceState(null,'','#'+id)}
+function toggle(){playing=!playing;label()}
+function label(){$('play').textContent=playing?'Ⅱ 멈춤':'▶ 재생'}
+function jump(v){playing=false;label();t=v;draw()}
+$('seek').oninput=e=>jump(e.target.value/1000)
+$('steps').innerHTML=['① 준비','② 동작','③ 복귀'].map((n,i)=>'<button onclick="jump('+[0,.52,.89][i]+')">'+n+'</button>').join('')
+$('list').innerHTML=data.map((d,i)=>'<option value="'+i+'">'+d[0]+'</option>').join('')
+let drag
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=Math.min(1.55,Math.max(0,drag[3]+(e.clientY-drag[1])*.01));for(let b of $('views').children)b.classList.remove('active');draw()}
+canvas.onlostpointercapture=()=>drag=null
+label();pick(/^#[0-9]$/.test(location.hash)?+location.hash.slice(1):2)
+let last=0
+function tick(now){if(now-last>32){if(playing&&!document.hidden){t+=Math.min(now-last,80)*rate/6400;if(t>=1){t-=1;if(id===0||id===4)side*=-1}draw()}last=now}requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
+</script></html>
